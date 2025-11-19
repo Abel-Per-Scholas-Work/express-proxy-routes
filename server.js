@@ -1,6 +1,7 @@
 const express = require("express");
 const axios = require("axios");
 const jphClient = require("./clients/jphClient");
+const useLessFactClient = require("./clients/useLessFactsClient");
 
 const PORT = 4000;
 
@@ -161,6 +162,25 @@ app.post("/api/todos", async (req, res) => {
 	} catch (error) {
 		console.error("Error creating post:", error.message);
 		res.status(500).json({ message: "Failed fetch todos." });
+	}
+});
+
+/**
+ * LAB 2
+ * Fun Fact of the Day
+ */
+
+/**
+ * GET /api/fun-fact
+ */
+app.get("/api/fun-fact", async (req, res) => {
+	try {
+		const response = await useLessFactClient.get("/api/v2/facts/random");
+		const returnData = { fact: response.data.text };
+		res.json(returnData);
+	} catch (error) {
+		console.log("Error fetching data", error);
+		res.status(502).json({ message: "Could not fetch fun fact" });
 	}
 });
 
