@@ -175,7 +175,12 @@ app.post("/api/todos", async (req, res) => {
  */
 app.get("/api/fun-fact", async (req, res) => {
 	try {
-		const response = await useLessFactClient.get("/api/v2/facts/random");
+		//for the language query
+		const language = req.query.language || "";
+
+		const response = await useLessFactClient.get(
+			`/api/v2/facts/random?language=${language}`
+		);
 		const returnData = { fact: response.data.text };
 		res.json(returnData);
 	} catch (error) {
